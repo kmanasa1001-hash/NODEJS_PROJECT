@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRUD OPERATIONs - Student Data</title>
+</head>
+<body>
+<h1>CRUD OPERATIONs | Student Data</h1>
+<button onclick="createStudent()">POST New Student</button>
+<button onclick="updateStudent(1)">PUT Update Student</button>
+<button onclick="deleteStudent(1)">DELETE Student</button>
+
+<h2>Response:</h2>
+<pre id="response"></pre>
+
+<script>
+        const responseElement = document.getElementById("response");
+
+        // Function to handle API responses
+        async function handleResponse(response) {
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            return response.json();
+        }
+
+        // GET all students
+        async function getStudents() {
+            try {
+                const response = await fetch("http://localhost:3000/students");
+                const data = await handleResponse(response);
+                responseElement.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseElement.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // POST a new student
+        async function createStudent() {
+            try {
+                const response = await fetch("http://localhost:3000/students", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name: "Alice Johnson", age: 21 }),
+                });
+                const data = await handleResponse(response);
+                responseElement.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseElement.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // PUT (update) a student by ID
+        async function updateStudent(id) {
+            try {
+                const response = await fetch(`http://localhost:3000/students/${id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name: "John Doe Updated", age: 25 }),
+                });
+                const data = await handleResponse(response);
+                responseElement.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseElement.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // DELETE a student by ID
+        async function deleteStudent(id) {
+            try {
+                const response = await fetch(`http://localhost:3000/students/${id}`, {
+                    method: "DELETE",
+                });
+                responseElement.textContent = `Status: ${response.status}`;
+            } catch (error) {
+                responseElement.textContent = `Error: ${error.message}`;
+            }
+        }
+</script>
+</body>
+</html>
+
